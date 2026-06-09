@@ -1,4 +1,7 @@
-# Python virtual environment
+# Ignore VITALITY AI project to prevent merging it into this repository
+/VITALITY AI/
+
+# Original project ignores
 backend/venv/
 backend/.env
 backend/db.sqlite3
@@ -7,14 +10,10 @@ backend/__pycache__/
 backend/api/__pycache__/
 backend/fitness_backend/__pycache__/
 *.pyc
-
-# Node modules and build output
 frontend/node_modules/
 frontend/dist/
 frontend/.env
 frontend/.env.local
-
-# Editor configurations and temp files
 .vscode/
 .idea/
 .DS_Store
