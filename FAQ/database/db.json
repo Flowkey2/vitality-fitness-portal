@@ -1,0 +1,463 @@
+{
+  "users": [
+    {
+      "id": "usr_admin",
+      "username": "admin_alice",
+      "role": "admin",
+      "reputation": 500,
+      "badges": ["Moderator", "Expert Answerer", "Founder"],
+      "bio": "Lead administrator and systems architect. Love solving hard scaling problems.",
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "usr_mod1",
+      "username": "mod_bob",
+      "role": "moderator",
+      "reputation": 350,
+      "badges": ["Moderator", "Reviewer"],
+      "bio": "Full-stack engineer and community moderator. Happy to help clean up spam!",
+      "createdAt": "2026-01-10T12:00:00.000Z"
+    },
+    {
+      "id": "usr_user1",
+      "username": "code_ninja",
+      "role": "user",
+      "reputation": 120,
+      "badges": ["Enthusiast"],
+      "bio": "Web enthusiast, writing JavaScript day and night.",
+      "createdAt": "2026-02-15T08:30:00.000Z"
+    },
+    {
+      "id": "usr_user2",
+      "username": "dev_diana",
+      "role": "user",
+      "reputation": 80,
+      "badges": ["Scholar"],
+      "bio": "Frontend designer & developer. CSS grid is my superpower.",
+      "createdAt": "2026-02-20T14:45:00.000Z"
+    },
+    {
+      "id": "usr_user3",
+      "username": "stack_tracer",
+      "role": "user",
+      "reputation": 210,
+      "badges": ["Expert Answerer"],
+      "bio": "I debug stack traces in my sleep. Principal Engineer.",
+      "createdAt": "2026-03-01T09:00:00.000Z"
+    },
+    {
+      "id": "usr_user4",
+      "username": "bug_hunter",
+      "role": "user",
+      "reputation": 45,
+      "badges": ["First Answer"],
+      "bio": "Always hunting for bugs. If it compiles, let's break it.",
+      "createdAt": "2026-03-05T18:15:00.000Z"
+    },
+    {
+      "id": "usr_user5",
+      "username": "db_guru",
+      "role": "user",
+      "reputation": 310,
+      "badges": ["Database Guru", "Expert Answerer"],
+      "bio": "Database administrator. Relational or document store, I love all databases.",
+      "createdAt": "2026-03-12T11:00:00.000Z"
+    },
+    {
+      "id": "usr_user6",
+      "username": "docker_duck",
+      "role": "user",
+      "reputation": 15,
+      "badges": [],
+      "bio": "DevOps beginner. Quacking in containers.",
+      "createdAt": "2026-03-20T16:22:00.000Z"
+    },
+    {
+      "id": "usr_user7",
+      "username": "react_fanatic",
+      "role": "user",
+      "reputation": 60,
+      "badges": ["Scholar"],
+      "bio": "React component designer. Virtual DOM is the way.",
+      "createdAt": "2026-04-01T10:00:00.000Z"
+    },
+    {
+      "id": "usr_user8",
+      "username": "server_scripter",
+      "role": "user",
+      "reputation": 95,
+      "badges": ["Enthusiast"],
+      "bio": "Backend scripter. Python, Go, Node.js. If it has a port, I will bind to it.",
+      "createdAt": "2026-04-05T13:40:00.000Z"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat_general",
+      "name": "General Programming",
+      "description": "General concepts, version control, language semantics, and design patterns."
+    },
+    {
+      "id": "cat_react",
+      "name": "React & Frontend",
+      "description": "Building interactive user interfaces, CSS, state management, and modern bundlers."
+    },
+    {
+      "id": "cat_nodejs",
+      "name": "Node.js & Backend",
+      "description": "REST APIs, Express, routing, middleware, background workers, and performance."
+    },
+    {
+      "id": "cat_db",
+      "name": "Databases & Storage",
+      "description": "SQL databases, NoSQL databases, caching layers, and querying best practices."
+    },
+    {
+      "id": "cat_devops",
+      "name": "DevOps & Deployment",
+      "description": "CI/CD, Docker, Kubernetes, cloud providers, and configuration management."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_1",
+      "title": "How to fix 'React Hook useEffect has a missing dependency' warning?",
+      "content": "I am getting a warning from the ESLint rule `react-hooks/exhaustive-deps` that says my `useEffect` has a missing dependency. I am fetching data when a query state changes, but it warns about some handlers. How should I solve this correctly without disabling the rule?",
+      "userId": "usr_user1",
+      "categoryId": "cat_react",
+      "tags": ["react", "javascript", "hooks"],
+      "votes": 12,
+      "upvoters": ["usr_user2", "usr_user3", "usr_user4", "usr_user5", "usr_user7", "usr_user8", "usr_mod1", "usr_admin"],
+      "downvoters": [],
+      "acceptedAnswerId": "a_1",
+      "views": 245,
+      "createdAt": "2026-04-10T10:15:30.000Z",
+      "updatedAt": "2026-04-10T11:30:00.000Z"
+    },
+    {
+      "id": "q_2",
+      "title": "How do I handle CORS errors in an Express backend?",
+      "content": "I set up a Node.js Express server on port 3000 and my React app on port 5173. When trying to fetch data from the client, I get a console error: 'Access to fetch at ... has been blocked by CORS policy'. How do I resolve this in Express?",
+      "userId": "usr_user2",
+      "categoryId": "cat_nodejs",
+      "tags": ["express", "node", "cors", "auth"],
+      "votes": 8,
+      "upvoters": ["usr_user1", "usr_user3", "usr_user5", "usr_user8"],
+      "downvoters": [],
+      "acceptedAnswerId": "a_2",
+      "views": 180,
+      "createdAt": "2026-04-12T14:20:00.000Z",
+      "updatedAt": "2026-04-12T15:00:00.000Z"
+    },
+    {
+      "id": "q_3",
+      "title": "What is the difference between SQL and NoSQL databases, and when should I use which?",
+      "content": "I am planning a new SaaS project and cannot decide whether to use PostgreSQL or MongoDB. Can someone explain the fundamental differences in scaling, transaction safety, schemas, and queries? What are the key decision points?",
+      "userId": "usr_user4",
+      "categoryId": "cat_db",
+      "tags": ["sql", "nosql", "mongodb", "database"],
+      "votes": 20,
+      "upvoters": ["usr_user1", "usr_user2", "usr_user3", "usr_user5", "usr_user7", "usr_user8", "usr_mod1", "usr_admin"],
+      "downvoters": [],
+      "acceptedAnswerId": null,
+      "views": 412,
+      "createdAt": "2026-04-15T09:00:00.000Z",
+      "updatedAt": "2026-04-15T09:00:00.000Z"
+    },
+    {
+      "id": "q_4",
+      "title": "How to run a Node.js app inside a Docker container?",
+      "content": "I want to containerize my Express application. What does a production-ready Dockerfile look like for a Node.js application, and how can I optimize the container image size?",
+      "userId": "usr_user6",
+      "categoryId": "cat_devops",
+      "tags": ["docker", "node", "express"],
+      "votes": 5,
+      "upvoters": ["usr_user8", "usr_admin"],
+      "downvoters": [],
+      "acceptedAnswerId": "a_4",
+      "views": 98,
+      "createdAt": "2026-04-18T16:45:00.000Z",
+      "updatedAt": "2026-04-18T17:15:00.000Z"
+    },
+    {
+      "id": "q_5",
+      "title": "How to implement JWT authentication in Node.js?",
+      "content": "I need to secure some Express routes with JWT. How should I generate token on login, return it, and verify it in a custom middleware? What are the security best practices regarding token storage (cookie vs localStorage)?",
+      "userId": "usr_user1",
+      "categoryId": "cat_nodejs",
+      "tags": ["auth", "node", "express", "jwt"],
+      "votes": 15,
+      "upvoters": ["usr_user3", "usr_user5", "usr_user8", "usr_mod1", "usr_admin"],
+      "downvoters": [],
+      "acceptedAnswerId": null,
+      "views": 310,
+      "createdAt": "2026-04-20T11:00:00.000Z",
+      "updatedAt": "2026-04-20T11:00:00.000Z"
+    },
+    {
+      "id": "q_6",
+      "title": "How do I center a div horizontally and vertically in CSS?",
+      "content": "It seems like a simple problem, but I always forget the syntax. What is the most modern, clean way to center a nested div inside a parent div using CSS Flexbox or Grid?",
+      "userId": "usr_user2",
+      "categoryId": "cat_general",
+      "tags": ["css", "html"],
+      "votes": 3,
+      "upvoters": ["usr_user1", "usr_user7"],
+      "downvoters": ["usr_user3"],
+      "acceptedAnswerId": "a_6",
+      "views": 520,
+      "createdAt": "2026-04-22T08:12:00.000Z",
+      "updatedAt": "2026-04-22T08:30:00.000Z"
+    },
+    {
+      "id": "q_7",
+      "title": "Why does 0.1 + 0.2 equal 0.30000000000000004 in JavaScript?",
+      "content": "I noticed some weird math issues in my JavaScript application. Running `console.log(0.1 + 0.2)` outputs `0.30000000000000004`. Why does this happen, and how can I deal with this when handling currency values?",
+      "userId": "usr_user4",
+      "categoryId": "cat_general",
+      "tags": ["javascript", "math"],
+      "votes": 25,
+      "upvoters": ["usr_user1", "usr_user2", "usr_user3", "usr_user5", "usr_user8", "usr_mod1", "usr_admin"],
+      "downvoters": [],
+      "acceptedAnswerId": "a_7",
+      "views": 602,
+      "createdAt": "2026-04-25T13:00:00.000Z",
+      "updatedAt": "2026-04-25T13:45:00.000Z"
+    },
+    {
+      "id": "q_8",
+      "title": "How to undo the last commit in Git before pushing?",
+      "content": "I made a git commit locally, but realized I forgot to add a file and made a small typo in the commit message. I haven't pushed it to remote repository yet. How can I undo this commit so I can fix it?",
+      "userId": "usr_user6",
+      "categoryId": "cat_general",
+      "tags": ["git", "version-control"],
+      "votes": 18,
+      "upvoters": ["usr_user1", "usr_user3", "usr_user8", "usr_mod1"],
+      "downvoters": [],
+      "acceptedAnswerId": "a_8",
+      "views": 840,
+      "createdAt": "2026-04-28T09:30:00.000Z",
+      "updatedAt": "2026-04-28T09:40:00.000Z"
+    },
+    {
+      "id": "q_9",
+      "title": "How to optimize queries in PostgreSQL?",
+      "content": "Our database queries on a user table with 2 million rows are starting to crawl. What are the first steps to analyze slow queries and what indexes should we look at creating?",
+      "userId": "usr_user8",
+      "categoryId": "cat_db",
+      "tags": ["sql", "database", "postgres"],
+      "votes": 14,
+      "upvoters": ["usr_user3", "usr_user5", "usr_admin"],
+      "downvoters": [],
+      "acceptedAnswerId": "a_9",
+      "views": 155,
+      "createdAt": "2026-05-01T15:20:00.000Z",
+      "updatedAt": "2026-05-01T16:10:00.000Z"
+    },
+    {
+      "id": "q_10",
+      "title": "What is the difference between state and props in React?",
+      "content": "I'm learning React and keep getting confused about state and props. Both seem to hold data that affects component rendering. How do they differ, and when should I use one over the other?",
+      "userId": "usr_user7",
+      "categoryId": "cat_react",
+      "tags": ["react", "javascript"],
+      "votes": 9,
+      "upvoters": ["usr_user1", "usr_user2", "usr_user4"],
+      "downvoters": [],
+      "acceptedAnswerId": "a_10",
+      "views": 290,
+      "createdAt": "2026-05-03T11:00:00.000Z",
+      "updatedAt": "2026-05-03T11:15:00.000Z"
+    },
+    {
+      "id": "q_11",
+      "title": "How to configure Next.js middleware for route protection?",
+      "content": "I am working with Next.js App Router and want to check if a session cookie exists before loading any dashboard routes `/dashboard/*`. How do I write the middleware file and map it?",
+      "userId": "usr_user2",
+      "categoryId": "cat_react",
+      "tags": ["react", "nextjs", "auth"],
+      "votes": 7,
+      "upvoters": ["usr_user1", "usr_user7"],
+      "downvoters": [],
+      "acceptedAnswerId": null,
+      "views": 134,
+      "createdAt": "2026-05-05T14:45:00.000Z",
+      "updatedAt": "2026-05-05T14:45:00.000Z"
+    },
+    {
+      "id": "q_12",
+      "title": "How to handle error handling globally in Express?",
+      "content": "I want to avoid having `try/catch` blocks in every single route handler. How can I define a global error handler middleware in Express that catches both synchronous and asynchronous errors?",
+      "userId": "usr_user3",
+      "categoryId": "cat_nodejs",
+      "tags": ["express", "node", "javascript"],
+      "votes": 11,
+      "upvoters": ["usr_user1", "usr_user8", "usr_admin"],
+      "downvoters": [],
+      "acceptedAnswerId": null,
+      "views": 190,
+      "createdAt": "2026-05-08T10:00:00.000Z",
+      "updatedAt": "2026-05-08T10:00:00.000Z"
+    }
+  ],
+  "answers": [
+    {
+      "id": "a_1",
+      "questionId": "q_1",
+      "content": "The best way to resolve this warning is to make sure you list all variables referenced in the useEffect inside the dependency array. If you refer to a function, you have three options:\n1. Move the function inside the `useEffect` callback if it is only used there.\n2. Wrap the function definition in `useCallback` hook if it must remain outside.\n3. If it does not read state or props, move the function outside the component completely.",
+      "userId": "usr_user3",
+      "votes": 15,
+      "upvoters": ["usr_user1", "usr_user2", "usr_user4", "usr_user7", "usr_mod1", "usr_admin"],
+      "downvoters": [],
+      "isAccepted": true,
+      "createdAt": "2026-04-10T11:12:00.000Z"
+    },
+    {
+      "id": "a_2",
+      "questionId": "q_2",
+      "content": "You can resolve this by adding the `cors` package to your Express project and using it as a middleware:\n\n```javascript\nconst express = require('express');\nconst cors = require('cors');\nconst app = express();\n\n// Allow requests from your frontend\napp.use(cors({\n  origin: 'http://localhost:5173'\n}));\n```\nMake sure to declare this before listing any other route handlers.",
+      "userId": "usr_admin",
+      "votes": 10,
+      "upvoters": ["usr_user2", "usr_user3", "usr_user5", "usr_user8"],
+      "downvoters": [],
+      "isAccepted": true,
+      "createdAt": "2026-04-12T14:45:00.000Z"
+    },
+    {
+      "id": "a_4",
+      "questionId": "q_4",
+      "content": "Here is a clean multi-stage Dockerfile that keeps your final image size minimal by omitting dev dependencies:\n\n```dockerfile\n# Build Stage\nFROM node:18-alpine AS builder\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\n\n# Production Stage\nFROM node:18-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --only=production\nCOPY --from=builder /app .\nEXPOSE 3000\nCMD [\"node\", \"server.js\"]\n```",
+      "userId": "usr_user8",
+      "votes": 6,
+      "upvoters": ["usr_user6", "usr_admin"],
+      "downvoters": [],
+      "isAccepted": true,
+      "createdAt": "2026-04-18T17:10:00.000Z"
+    },
+    {
+      "id": "a_6",
+      "questionId": "q_6",
+      "content": "With Flexbox, you can center it in the parent container using just three lines:\n\n```css\n.parent {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n```\nWith CSS Grid, you can achieve the same with:\n\n```css\n.parent {\n  display: grid;\n  place-items: center;\n}\n```",
+      "userId": "usr_user7",
+      "votes": 5,
+      "upvoters": ["usr_user2", "usr_user1"],
+      "downvoters": [],
+      "isAccepted": true,
+      "createdAt": "2026-04-22T08:28:00.000Z"
+    },
+    {
+      "id": "a_7",
+      "questionId": "q_7",
+      "content": "This is due to the IEEE 754 standard for floating-point arithmetic. JavaScript represents numbers in double-precision binary floats, which cannot perfectly represent certain decimal fractions like 0.1 and 0.2.\n\nTo handle currencies safely:\n1. Convert the amounts to cents (integers) by multiplying by 100 before performing arithmetic, then divide by 100.\n2. Use libraries like `decimal.js` or `dinero.js` designed for high-precision math.\n3. Format display values using `.toFixed(2)`. ",
+      "userId": "usr_user5",
+      "votes": 22,
+      "upvoters": ["usr_user4", "usr_user1", "usr_user2", "usr_user3", "usr_user8", "usr_admin"],
+      "downvoters": [],
+      "isAccepted": true,
+      "createdAt": "2026-04-25T13:30:00.000Z"
+    },
+    {
+      "id": "a_8",
+      "questionId": "q_8",
+      "content": "You can undo the last commit while keeping your changes staged by running:\n\n```bash\ngit reset --soft HEAD~1\n```\nIf you want to discard the commit AND all changes completely, run:\n\n```bash\ngit reset --hard HEAD~1\n```",
+      "userId": "usr_user3",
+      "votes": 12,
+      "upvoters": ["usr_user6", "usr_user1", "usr_user8", "usr_mod1"],
+      "downvoters": [],
+      "isAccepted": true,
+      "createdAt": "2026-04-28T09:38:00.000Z"
+    },
+    {
+      "id": "a_9",
+      "questionId": "q_9",
+      "content": "First, analyze slow queries using `EXPLAIN ANALYZE <your query>`. This shows the query execution plan and where the bottleneck lies.\n\nKey steps:\n1. Add indexes on foreign keys and columns frequently used in `WHERE`, `JOIN`, and `ORDER BY` statements.\n2. Avoid indexing columns with low selectivity (e.g. booleans).\n3. Keep an eye on index bloat and vacuum your database regularly.",
+      "userId": "usr_user5",
+      "votes": 14,
+      "upvoters": ["usr_user8", "usr_user3", "usr_admin"],
+      "downvoters": [],
+      "isAccepted": true,
+      "createdAt": "2026-05-01T16:05:00.000Z"
+    },
+    {
+      "id": "a_10",
+      "questionId": "q_10",
+      "content": "Props stand for properties. They are read-only values passed down from a parent component, similar to function parameters. A component cannot modify its own props.\n\nState is local data managed within the component itself, similar to variables declared within a function. A component can update its own state using `useState`. Updates to state trigger a re-render.",
+      "userId": "usr_user1",
+      "votes": 8,
+      "upvoters": ["usr_user7", "usr_user2", "usr_user4"],
+      "downvoters": [],
+      "isAccepted": true,
+      "createdAt": "2026-05-03T11:10:00.000Z"
+    }
+  ],
+  "comments": [
+    {
+      "id": "c_1",
+      "parentId": "q_1",
+      "parentType": "question",
+      "content": "Are you using dependencies that trigger updates endlessly?",
+      "userId": "usr_user2",
+      "createdAt": "2026-04-10T10:30:00.000Z"
+    },
+    {
+      "id": "c_2",
+      "parentId": "a_1",
+      "parentType": "answer",
+      "content": "Option 1 is what worked for me. Thanks!",
+      "userId": "usr_user1",
+      "createdAt": "2026-04-10T11:20:00.000Z"
+    },
+    {
+      "id": "c_3",
+      "parentId": "q_3",
+      "parentType": "question",
+      "content": "This is a classic debate. Looking forward to some detailed answers.",
+      "userId": "usr_user1",
+      "createdAt": "2026-04-15T09:10:00.000Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "nt_1",
+      "userId": "usr_user1",
+      "type": "answer",
+      "content": "usr_user3 answered your question 'How to fix React Hook useEffect missing dependency'",
+      "isRead": false,
+      "createdAt": "2026-04-10T11:12:00.000Z"
+    },
+    {
+      "id": "nt_2",
+      "userId": "usr_user2",
+      "type": "upvote",
+      "content": "Your question 'How do I handle CORS errors in Express' received an upvote",
+      "isRead": true,
+      "createdAt": "2026-04-12T14:30:00.000Z"
+    }
+  ],
+  "challenges": [
+    {
+      "id": "ch_1",
+      "title": "React Solver",
+      "description": "Provide an answer to any question containing the 'react' tag.",
+      "points": 50,
+      "completedUsers": ["usr_user3"],
+      "date": "2026-06-08"
+    },
+    {
+      "id": "ch_2",
+      "title": "Nice Critic",
+      "description": "Write a comment on any answer or question to help clarify requirements.",
+      "points": 20,
+      "completedUsers": [],
+      "date": "2026-06-08"
+    },
+    {
+      "id": "ch_3",
+      "title": "Popular Post",
+      "description": "Create a question that receives at least 3 upvotes.",
+      "points": 40,
+      "completedUsers": ["usr_user1"],
+      "date": "2026-06-08"
+    }
+  ]
+}

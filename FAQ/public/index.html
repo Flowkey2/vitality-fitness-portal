@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQCrowd - Developer Knowledge Platform</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top Horizontal Announcement Marquee Banner -->
+  <div id="announcement-marquee-ticker" style="background: linear-gradient(90deg, var(--accent-indigo), var(--accent-teal)); color: #ffffff; padding: 0.4rem 1rem; font-size: 0.8rem; font-weight: 600; text-align: center; position: relative; overflow: hidden; white-space: nowrap; z-index: 1000;">
+    <div style="display: inline-block; animation: marquee-scroll 25s linear infinite; padding-left: 100%;">
+      ⚠️ Announcement: Global Platform Security upgrade scheduled for Friday at 02:00 UTC. 🚀 AI Copilot has been upgraded to GPT-4o! 🎉 Socrates badge challenge is currently active.
+    </div>
+  </div>
+
+  <!-- 3D Intro Splash Screen Overlay -->
+  <div id="intro-splash-overlay">
+    <div class="splash-door" id="splash-left-door"></div>
+    <div class="splash-door" id="splash-right-door"></div>
+    
+    <div class="splash-content">
+      <div class="cube-container">
+        <div class="cube">
+          <div class="cube-face cube-front">F</div>
+          <div class="cube-face cube-back">C</div>
+          <div class="cube-face cube-right">F</div>
+          <div class="cube-face cube-left">C</div>
+          <div class="cube-face cube-top">F</div>
+          <div class="cube-face cube-bottom">C</div>
+        </div>
+      </div>
+      <h1 class="splash-title">FAQCrowd</h1>
+      <p class="splash-tagline">Unlock the Developer Knowledge Matrix</p>
+    </div>
+  </div>
+
+  <!-- Premium Login Screen Overlay -->
+  <div id="login-page-overlay" class="hide">
+    <div class="glass-panel login-card" style="width:380px; padding:2rem; text-align:center;">
+      <div class="login-header" style="margin-bottom:1.5rem; display:flex; flex-direction:column; align-items:center;">
+        <div class="logo-icon" style="margin-bottom:0.75rem; width:45px; height:45px; font-size:1.4rem;">F</div>
+        <h2 style="font-size:1.35rem; font-weight:800; margin-bottom:0.25rem;">Welcome to FAQCrowd</h2>
+        <p style="font-size:0.8rem; color:var(--color-secondary);">Access the developer knowledge base console</p>
+      </div>
+      
+      <!-- Login Method Tabs -->
+      <div class="login-tabs" style="display:flex; background:rgba(0,0,0,0.3); border-radius:10px; padding:0.25rem; margin-bottom:1.25rem; border:1px solid var(--glass-border);">
+        <button class="login-tab active" data-tab="console" style="flex:1; background:transparent; border:none; padding:0.5rem; border-radius:8px; color:inherit; font-size:0.8rem; font-weight:700; cursor:pointer; transition:all 0.2s ease;"><i class="fa-solid fa-terminal"></i> Console Access</button>
+        <button class="login-tab" data-tab="mobile" style="flex:1; background:transparent; border:none; padding:0.5rem; border-radius:8px; color:var(--color-muted); font-size:0.8rem; font-weight:700; cursor:pointer; transition:all 0.2s ease;"><i class="fa-solid fa-phone"></i> Mobile SMS</button>
+      </div>
+
+      <!-- Console Credentials Login Pane -->
+      <div id="console-login-pane" class="login-pane" style="text-align:left;">
+        <div class="form-group" style="margin-bottom: 1.15rem;">
+          <label for="login-username" style="display:block; margin-bottom:0.4rem; font-size:0.78rem; font-weight:600; color:var(--color-secondary);">Username</label>
+          <input type="text" class="form-control-input" id="login-username" placeholder="e.g. Elena Rostova" style="background:rgba(0,0,0,0.25); border-radius:10px; padding:0.6rem 0.85rem; font-size:0.88rem; width:100%; border:1px solid var(--glass-border); color:inherit; outline:none;">
+        </div>
+        <div class="form-group" style="margin-bottom: 1.35rem;">
+          <label for="login-password" style="display:block; margin-bottom:0.4rem; font-size:0.78rem; font-weight:600; color:var(--color-secondary);">Access Password</label>
+          <input type="password" class="form-control-input" id="login-password" placeholder="••••••••" value="password123" style="background:rgba(0,0,0,0.25); border-radius:10px; padding:0.6rem 0.85rem; font-size:0.88rem; width:100%; border:1px solid var(--glass-border); color:inherit; outline:none;">
+        </div>
+        <button class="submit-btn" id="login-submit-btn" style="width:100%; padding:0.7rem; font-size:0.92rem; font-weight:700; border-radius:10px; margin-bottom:1.15rem;"><i class="fa-solid fa-right-to-bracket"></i> Access Console</button>
+      </div>
+
+      <!-- Mobile OTP Login Pane -->
+      <div id="mobile-login-pane" class="login-pane hide" style="text-align:left;">
+        <div class="form-group" style="margin-bottom: 1.15rem;">
+          <label style="display:block; margin-bottom:0.4rem; font-size:0.78rem; font-weight:600; color:var(--color-secondary);">Mobile Number</label>
+          <div style="display:flex; gap:0.5rem;">
+            <select id="login-phone-code" style="background:rgba(0,0,0,0.25); border-radius:10px; padding:0.6rem 0.4rem; font-size:0.88rem; border:1px solid var(--glass-border); color:inherit; outline:none; width:90px; text-align:center;">
+              <option value="+1">+1 (US)</option>
+              <option value="+91">+91 (IN)</option>
+              <option value="+44">+44 (UK)</option>
+              <option value="+81">+81 (JP)</option>
+              <option value="+49">+49 (DE)</option>
+            </select>
+            <input type="text" class="form-control-input" id="login-phone-number" placeholder="Enter Phone Number" style="background:rgba(0,0,0,0.25); border-radius:10px; padding:0.6rem 0.85rem; font-size:0.88rem; width:100%; border:1px solid var(--glass-border); color:inherit; outline:none;">
+          </div>
+        </div>
+        
+        <button class="submit-btn" id="send-otp-btn" style="width:100%; padding:0.7rem; font-size:0.92rem; font-weight:700; border-radius:10px; margin-bottom:1.15rem;"><i class="fa-solid fa-paper-plane"></i> Send OTP Key</button>
+        
+        <div id="otp-verification-section" class="hide" style="margin-top:1rem; border-top:1px dashed var(--glass-border); padding-top:1rem;">
+          <label style="display:block; margin-bottom:0.4rem; font-size:0.78rem; font-weight:600; color:var(--color-secondary);">Enter OTP Verification Code</label>
+          <div style="display:flex; justify-content:space-between; gap:0.5rem; margin-bottom:1.15rem;">
+            <input type="text" maxlength="1" class="otp-digit" style="width:45px; height:45px; background:rgba(0,0,0,0.25); border-radius:10px; border:1px solid var(--glass-border); color:inherit; text-align:center; font-size:1.2rem; font-weight:700; outline:none;">
+            <input type="text" maxlength="1" class="otp-digit" style="width:45px; height:45px; background:rgba(0,0,0,0.25); border-radius:10px; border:1px solid var(--glass-border); color:inherit; text-align:center; font-size:1.2rem; font-weight:700; outline:none;">
+            <input type="text" maxlength="1" class="otp-digit" style="width:45px; height:45px; background:rgba(0,0,0,0.25); border-radius:10px; border:1px solid var(--glass-border); color:inherit; text-align:center; font-size:1.2rem; font-weight:700; outline:none;">
+            <input type="text" maxlength="1" class="otp-digit" style="width:45px; height:45px; background:rgba(0,0,0,0.25); border-radius:10px; border:1px solid var(--glass-border); color:inherit; text-align:center; font-size:1.2rem; font-weight:700; outline:none;">
+          </div>
+          <button class="submit-btn" id="verify-otp-btn" style="width:100%; padding:0.7rem; font-size:0.92rem; font-weight:700; border-radius:10px; background:linear-gradient(135deg, var(--accent-teal), var(--accent-indigo));"><i class="fa-solid fa-shield-halved"></i> Verify & Access</button>
+          <div style="display:flex; justify-content:space-between; margin-top:0.6rem; font-size:0.75rem; color:var(--color-muted);">
+            <span>Code expires in <strong id="otp-timer">30</strong>s</span>
+            <a href="#" id="resend-otp-link" style="color:var(--accent-teal); text-decoration:none; pointer-events:none; opacity:0.5;">Resend SMS</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Authentication Integrations -->
+      <div style="margin-top:0.75rem; margin-bottom:1.25rem;">
+        <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.85rem;">
+          <div style="flex:1; height:1px; background:var(--glass-border);"></div>
+          <span style="font-size:0.65rem; font-weight:700; text-transform:uppercase; color:var(--color-muted); letter-spacing:1px;">Or Connect With</span>
+          <div style="flex:1; height:1px; background:var(--glass-border);"></div>
+        </div>
+        
+        <div style="display:flex; justify-content:center; gap:1rem;">
+          <button class="social-login-btn google-login-btn" title="Login with Google" style="width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.03); border:1px solid var(--glass-border); color:inherit; display:flex; align-items:center; justify-content:center; font-size:1.1rem; cursor:pointer; transition:all 0.25s ease;">
+            <i class="fa-brands fa-google"></i>
+          </button>
+          <button class="social-login-btn apple-login-btn" title="Login with Apple" style="width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.03); border:1px solid var(--glass-border); color:inherit; display:flex; align-items:center; justify-content:center; font-size:1.1rem; cursor:pointer; transition:all 0.25s ease;">
+            <i class="fa-brands fa-apple"></i>
+          </button>
+          <button class="social-login-btn github-login-btn" title="Login with GitHub" style="width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.03); border:1px solid var(--glass-border); color:inherit; display:flex; align-items:center; justify-content:center; font-size:1.1rem; cursor:pointer; transition:all 0.25s ease;">
+            <i class="fa-brands fa-github"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="quick-login-section" style="border-top: 1px solid var(--glass-border); padding-top:1.15rem; margin-top:0.4rem; text-align:left;">
+        <h3 style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--color-muted); margin-bottom:0.65rem; letter-spacing:0.5px;">Quick Select Profile</h3>
+        <div class="quick-users-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+          <div class="quick-user-card" data-uid="u1">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100" alt="">
+            <div class="qu-meta"><strong>Elena</strong><span>User</span></div>
+          </div>
+          <div class="quick-user-card" data-uid="u2">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100" alt="">
+            <div class="qu-meta"><strong>Marcus</strong><span>Moderator</span></div>
+          </div>
+          <div class="quick-user-card" data-uid="u3">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100" alt="">
+            <div class="qu-meta"><strong>Sarah</strong><span>Admin</span></div>
+          </div>
+          <div class="quick-user-card" data-uid="u4">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=100" alt="">
+            <div class="qu-meta"><strong>Kenji</strong><span>User</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="ambient-particles"></canvas>
+  <canvas id="global-particles-canvas"></canvas>
+  <div id="app-container">
+    <aside id="sidebar-panel">
+      <div class="logo-container">
+        <div class="logo-icon">F</div>
+        <div class="logo-text">FAQCrowd</div>
+      </div>
+      <nav class="nav-menu">
+        <li class="nav-item active" data-view="feed-view"><i class="fa-solid fa-house"></i><span>Home Feed</span></li>
+        <li class="nav-item" data-view="ask-view"><i class="fa-solid fa-circle-question"></i><span>Ask Question</span></li>
+        <li class="nav-item" data-view="leaderboard-view"><i class="fa-solid fa-trophy"></i><span>Leaderboard</span></li>
+        <li class="nav-item" data-view="analytics-view"><i class="fa-solid fa-chart-simple"></i><span>Analytics</span></li>
+        <li class="nav-item" data-view="moderation-view" id="nav-mod-item"><i class="fa-solid fa-shield-halved"></i><span>Moderation</span><span class="pulse-badge hide" id="mod-queue-badge">New</span></li>
+        <li class="nav-item" data-view="roadmap-view"><i class="fa-solid fa-map-location-dot"></i><span>Roadmap</span></li>
+        <li class="nav-item" data-view="profile-view"><i class="fa-solid fa-user"></i><span>My Profile</span></li>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="role-switcher-container">
+          <span class="role-label">System Role</span>
+          <select class="role-select" id="system-role-select">
+            <option value="user">User</option>
+            <option value="moderator">Moderator</option>
+            <option value="admin">Administrator</option>
+          </select>
+        </div>
+        <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+          <button class="theme-toggle-btn" id="theme-toggle-button" style="flex: 1;"><i class="fa-solid fa-moon" id="theme-icon"></i><span id="theme-text">Dark Mode</span></button>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+          <button class="theme-toggle-btn" id="multiplayer-toggle-button" style="flex: 1;"><i class="fa-solid fa-users" id="multiplayer-icon"></i><span>Co-Op Sim</span></button>
+          <button class="theme-toggle-btn" id="hologram-toggle-button" title="Toggle CRT Hologram Mode" style="padding: 0.75rem;"><i class="fa-solid fa-terminal" id="hologram-icon"></i></button>
+        </div>
+        <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+          <button class="theme-toggle-btn" id="logout-btn" style="flex: 1; border-color: rgba(244, 63, 94, 0.25); color: var(--accent-rose);"><i class="fa-solid fa-power-off"></i> <span>Sign Out</span></button>
+        </div>
+      </div>
+    </aside>
+    <header id="header-dashboard">
+      <div class="search-container">
+        <div class="search-input-wrapper"><i class="fa-solid fa-magnifying-glass"></i><input type="text" class="search-field" id="global-search-input" placeholder="Search questions, answers, tags..."></div>
+        <div class="search-results-dropdown" id="search-results-panel"></div>
+      </div>
+      <div class="header-actions">
+        <button class="notification-trigger" id="bookmarks-drawer-trigger" title="Saved Bookmarks" style="margin-right: 0.5rem;"><i class="fa-solid fa-bookmark"></i></button>
+        <div class="notification-wrapper">
+          <button class="notification-trigger" id="notification-bell-btn"><i class="fa-solid fa-bell"></i><span class="notification-badge" id="bell-alert-badge"></span></button>
+          <div class="notification-dropdown" id="notifications-panel">
+            <div class="notification-header"><h3>Notifications</h3><button class="mark-read-all-btn" id="mark-notifications-read-btn">Mark all read</button></div>
+            <div class="notification-filter-pills" style="display: flex; gap: 0.25rem; padding: 0.5rem 1rem; border-bottom: 1px solid var(--glass-border); overflow-x: auto;">
+              <button class="filter-pill active" data-filter="all" style="background: rgba(255,255,255,0.08); border: 1px solid var(--glass-border); color: inherit; padding: 0.25rem 0.5rem; border-radius: 12px; font-size: 0.7rem; font-weight: 700; cursor: pointer; white-space: nowrap;">All</button>
+              <button class="filter-pill" data-filter="upvotes" style="background: transparent; border: 1px solid var(--glass-border); color: var(--color-muted); padding: 0.25rem 0.5rem; border-radius: 12px; font-size: 0.7rem; font-weight: 700; cursor: pointer; white-space: nowrap;">Upvotes</button>
+              <button class="filter-pill" data-filter="answers" style="background: transparent; border: 1px solid var(--glass-border); color: var(--color-muted); padding: 0.25rem 0.5rem; border-radius: 12px; font-size: 0.7rem; font-weight: 700; cursor: pointer; white-space: nowrap;">Answers</button>
+              <button class="filter-pill" data-filter="moderation" style="background: transparent; border: 1px solid var(--glass-border); color: var(--color-muted); padding: 0.25rem 0.5rem; border-radius: 12px; font-size: 0.7rem; font-weight: 700; cursor: pointer; white-space: nowrap;">Moderation</button>
+            </div>
+            <div class="notification-list" id="notification-items-container"></div>
+          </div>
+        </div>
+        <div class="profile-badge" id="header-profile-badge">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100" alt="User Avatar" class="profile-avatar-img" id="header-avatar">
+          <div class="profile-meta-info"><span class="profile-user-name" id="header-username">Elena Rostova</span><span class="profile-role-badge" id="header-role">User</span></div>
+        </div>
+      </div>
+    </header>
+    <main id="main-content-panel">
+      <div class="active-view-container">
+        <section id="feed-view" class="view-panel view-transition">
+          <div class="glass-panel hero-banner reveal-on-scroll">
+            <div class="hero-banner-content" id="hero-banner-main">
+              <span class="hero-subtitle">CROWDSOURCED FAQ ENGINE</span>
+              <h1 class="hero-title">Unlock Developer Solutions Instantly</h1>
+              <p class="hero-description">Welcome to FAQCrowd, the premium repository where developers share answers, moderate content, and build knowledge. Backed by simulated AI assists.</p>
+              <button class="hero-cta-btn" onclick="document.getElementById('global-search-input').focus();"><i class="fa-solid fa-magnifying-glass"></i> Try Search Now</button>
+            </div>
+            
+            <div class="scroll-down-container" onclick="smoothScrollToFeed()">
+              <span class="scroll-text">Scroll Down</span>
+              <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="feed-header-section">
+            <div class="feed-title-desc"><h1>Knowledge Repository</h1><p>Explore, search, and upvote developer FAQs curated by the community.</p></div>
+            <div class="feed-sorting-tabs"><button class="sort-tab active" data-sort="newest">Newest</button><button class="sort-tab" data-sort="popular">Popular</button><button class="sort-tab" data-sort="unresolved">Unresolved</button></div>
+          </div>
+          <div class="tags-filter-bar" id="category-filter-bar"></div>
+          <div class="question-cards-feed" id="questions-feed-container"></div>
+        </section>
+        <section id="detail-view" class="view-panel view-transition hide">
+          <button class="back-feed-btn" id="back-to-feed-btn"><i class="fa-solid fa-arrow-left"></i> Back to feed</button>
+          <article class="glass-panel detail-view-card" id="detailed-question-card"></article>
+          <div class="answers-wrapper" style="margin-top: 2rem;">
+            <h2 class="answers-section-title" id="answers-count-title">Answers (0)</h2>
+            <div class="answers-container" id="answers-list-container"></div>
+            <div class="glass-panel post-answer-editor" style="padding: 1.5rem;">
+              <h3 style="font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem;">Draft Your Answer</h3>
+              <textarea class="answer-textarea" id="answer-body-input" placeholder="Explain your answer clearly..."></textarea>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <button class="ai-action-btn" id="ai-draft-answer-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Improve Answer</button>
+                <button class="submit-btn" id="submit-answer-btn">Post Answer</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="ask-view" class="view-panel view-transition hide">
+          <div class="feed-title-desc" style="margin-bottom: 1.5rem;"><h1>Ask a Question</h1><p>Contribute to the FAQ repository. Check for duplicates on the right side before posting.</p></div>
+          <div class="ask-form-container">
+            <div class="form-inputs-side">
+              <div class="glass-panel" style="padding: 1.75rem; display: flex; flex-direction: column; gap: 1.25rem;">
+                <div class="form-group"><label for="question-title-input">Question Title</label><input type="text" class="form-control-input" id="question-title-input" placeholder="e.g. How do I resolve React dependency trees conflict?"></div>
+                <div class="form-group"><label for="question-category-input">Category</label><select class="form-control-input" id="question-category-input" style="background: var(--bg-tertiary);"><option value="frontend">Frontend & CSS</option><option value="backend">Backend & Database</option><option value="devops">DevOps & Cloud</option><option value="security">Security & Auth</option><option value="general">General Programming</option></select></div>
+                <div class="form-group">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                    <label for="question-desc-input" style="margin:0;">Detailed Description</label>
+                    <div id="form-completeness-gauge-container" style="display:flex; align-items:center; gap:0.35rem;" title="Form completeness meter">
+                      <svg width="24" height="24" viewBox="0 0 36 36" style="transform: rotate(-90deg);">
+                        <circle cx="18" cy="18" r="16" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3"></circle>
+                        <circle id="completeness-gauge-svg" cx="18" cy="18" r="16" fill="none" stroke="var(--accent-teal)" stroke-width="3" stroke-dasharray="100 100" stroke-dashoffset="100" style="transition: stroke-dashoffset 0.35s ease;"></circle>
+                      </svg>
+                      <span id="completeness-text" style="font-size:0.75rem; font-weight:700; color:var(--color-secondary);">0%</span>
+                    </div>
+                  </div>
+                  <textarea class="answer-textarea" id="question-desc-input" placeholder="Describe the error, context, what you've tried..." style="min-height: 160px;"></textarea>
+                  <button type="button" class="ai-action-btn" id="open-whiteboard-btn" style="margin-top: 0.5rem; align-self: flex-start; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: 8px;"><i class="fa-solid fa-pen-ruler"></i> Open Whiteboard Sketch</button>
+                </div>
+                <div class="form-group"><label for="question-tags-input">Tags (comma separated)</label><input type="text" class="form-control-input" id="question-tags-input" placeholder="e.g. react, npm"><div class="recommended-tags-list" id="recommended-tags-panel"></div></div>
+                <button class="submit-btn" id="submit-question-btn" style="align-self: flex-start; margin-top: 0.5rem;">Publish Question</button>
+              </div>
+            </div>
+            <div class="ai-helper-side">
+              <div class="glass-panel duplicates-list-panel hide" id="duplicates-checking-widget"><div class="duplicates-header"><i class="fa-solid fa-triangle-exclamation"></i><span>Similar Existing Questions</span></div><div id="duplicate-items-list"></div></div>
+              <div class="glass-panel ai-widget-card">
+                <div class="ai-widget-title"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI Co-Pilot Draft</span></div>
+                <p style="font-size: 0.85rem; color: var(--color-secondary); margin-bottom: 0.75rem;">Provide a title and click below to write a structured question template.</p>
+                <div class="ai-draft-box" id="ai-draft-display-box">Click generate to view a drafted description block...</div>
+                <button class="ai-action-btn" id="trigger-ai-draft-btn"><i class="fa-solid fa-sparkles"></i> Generate AI Template</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Whiteboard Drawing Pad Overlay Modal inside ask-view -->
+          <div id="whiteboard-overlay-modal" class="modal-overlay hide" style="display: none; align-items: center; justify-content: center; z-index: 10000;">
+            <div class="glass-panel whiteboard-card" style="width: 600px; padding: 1.5rem; position: relative;">
+              <div class="whiteboard-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h3 style="margin: 0; font-weight: 700;"><i class="fa-solid fa-chalkboard"></i> Sketch Whiteboard</h3>
+                <button type="button" class="close-modal-btn" id="close-whiteboard-btn" style="background: transparent; border: none; font-size: 1.5rem; color: inherit; cursor: pointer;">&times;</button>
+              </div>
+              <div class="whiteboard-body" style="background: #ffffff; border-radius: 8px; border: 1px solid var(--glass-border); overflow: hidden; margin-bottom: 1rem;">
+                <canvas id="whiteboard-canvas" width="568" height="300" style="display: block; cursor: crosshair; background: #ffffff;"></canvas>
+              </div>
+              <div class="whiteboard-footer" style="display: flex; justify-content: space-between; align-items: center;">
+                <div class="whiteboard-tools" style="display: flex; gap: 0.5rem; align-items: center;">
+                  <input type="color" id="whiteboard-color" value="#0d9488" style="border: none; width: 30px; height: 30px; padding: 0; border-radius: 50%; cursor: pointer;">
+                  <select id="whiteboard-size" style="background: rgba(0,0,0,0.1); color: inherit; border: 1px solid var(--glass-border); padding: 0.25rem 0.5rem; border-radius: 6px;">
+                    <option value="2">2px (Thin)</option>
+                    <option value="5" selected>5px (Medium)</option>
+                    <option value="10">10px (Thick)</option>
+                  </select>
+                  <button type="button" class="theme-toggle-btn" id="whiteboard-clear-btn" style="padding: 0.25rem 0.5rem; font-size: 0.85rem;"><i class="fa-solid fa-trash-can"></i> Clear</button>
+                </div>
+                <button type="button" class="submit-btn" id="whiteboard-save-btn" style="padding: 0.5rem 1rem;"><i class="fa-solid fa-floppy-disk"></i> Attach Drawing</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="leaderboard-view" class="view-panel view-transition hide">
+          <div class="feed-title-desc"><h1>Platform Leaderboard</h1><p>Celebrate our top contributors who answer questions.</p></div>
+          <div class="glass-panel leaderboard-container">
+            <table class="leaderboard-table">
+              <thead><tr><th>Rank</th><th>Contributor</th><th>Points</th><th>Questions</th><th>Answers</th><th>Verified Solutions</th></tr></thead>
+              <tbody id="leaderboard-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+        <section id="analytics-view" class="view-panel view-transition hide">
+          <div class="feed-title-desc" style="margin-bottom: 1.5rem;"><h1>Community Analytics</h1><p>Real-time metrics on user engagement.</p></div>
+          <div class="analytics-container">
+            <div class="analytics-grid-stats">
+              <div class="glass-panel stat-card"><div class="stat-info"><span class="stat-label">Total Questions</span><span class="stat-value" id="stats-total-questions">0</span></div><div class="stat-icon blue"><i class="fa-solid fa-question"></i></div></div>
+              <div class="glass-panel stat-card"><div class="stat-info"><span class="stat-label">Resolved Solutions</span><span class="stat-value" id="stats-total-resolved">0</span></div><div class="stat-icon green"><i class="fa-solid fa-square-check"></i></div></div>
+              <div class="glass-panel stat-card"><div class="stat-info"><span class="stat-label">Upvotes Cast</span><span class="stat-value" id="stats-total-upvotes">0</span></div><div class="stat-icon purple"><i class="fa-solid fa-arrow-up"></i></div></div>
+              <div class="glass-panel stat-card"><div class="stat-info"><span class="stat-label">Engagement Rate</span><span class="stat-value" id="stats-total-users">0%</span></div><div class="stat-icon rose"><i class="fa-solid fa-users"></i></div></div>
+            </div>
+            <div class="analytics-charts-row">
+              <div class="glass-panel chart-card"><div class="chart-header">FAQ Posting Activity Trend</div><div class="svg-chart-container" id="line-chart-container"></div></div>
+              <div class="glass-panel chart-card"><div class="chart-header">Distribution by Category</div><div class="svg-chart-container" id="pie-chart-container"></div></div>
+            </div>
+          </div>
+        </section>
+        <section id="moderation-view" class="view-panel view-transition hide">
+          <div class="feed-title-desc" style="margin-bottom: 1.5rem;"><h1>Moderation Queue</h1><p>Approve clean questions or delete content flagged as spam.</p></div>
+          <div class="moderation-queue" id="moderation-items-container"></div>
+        </section>
+        <section id="profile-view" class="view-panel view-transition hide">
+          <div class="feed-title-desc" style="margin-bottom: 1.5rem;"><h1>My Contributor Profile</h1><p>View your stats and achievements.</p></div>
+          <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.5rem; align-items: start;">
+            <div class="glass-panel profile-card">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100" alt="Avatar" class="profile-large-avatar" id="profile-avatar-large">
+              <h2 id="profile-name-large">Elena Rostova</h2>
+              <span class="pulse-badge" id="profile-badge-large">User</span>
+              <div class="profile-info-grid">
+                <div class="profile-stat-box"><span class="profile-stat-val" id="profile-stat-points">0</span><span class="profile-stat-lbl">Points</span></div>
+                <div class="profile-stat-box"><span class="profile-stat-val" id="profile-stat-questions">0</span><span class="profile-stat-lbl">Questions</span></div>
+                <div class="profile-stat-box"><span class="profile-stat-val" id="profile-stat-answers">0</span><span class="profile-stat-lbl">Answers</span></div>
+              </div>
+              <div style="width:100%; text-align: left;"><h3 style="font-size: 0.95rem; font-weight:700; margin-bottom: 0.75rem;">Earned Badges</h3><div style="display:flex; gap:0.5rem; flex-wrap:wrap;" id="profile-badges-container"></div></div>
+            </div>
+            <div class="glass-panel" style="padding: 1.75rem;">
+              <h3 style="font-weight: 700; margin-bottom: 0.5rem;">Backup & Restore Console</h3>
+              <p style="font-size: 0.85rem; color: var(--color-secondary); margin-bottom: 1.25rem;">Export or import the global JSON state.</p>
+              <div style="display:flex; flex-direction:column; gap:1rem;"><button class="ai-action-btn" id="open-export-modal-btn"><i class="fa-solid fa-file-export"></i> Open Backup & Import Dashboard</button></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="roadmap-view" class="view-panel view-transition hide">
+          <div class="feed-title-desc" style="margin-bottom: 1.5rem;">
+            <h1>Developer Roadmap & Milestones</h1>
+            <p>Track the platform development progress, feature rollout milestones, and community achievements.</p>
+          </div>
+          
+          <div class="roadmap-timeline-container" style="position: relative; max-width: 800px; margin: 0 auto; padding: 1rem 0;">
+            <div class="timeline-line" style="position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; background: var(--glass-border); transform: translateX(-50%);"></div>
+            
+            <div class="timeline-item" style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 2rem; position: relative;">
+              <div class="timeline-item-content glass-panel" style="width: 45%; padding: 1.25rem; position: relative; text-align: right;">
+                <span class="timeline-date" style="font-size: 0.75rem; font-weight: 700; color: var(--accent-teal);">Q1 2026</span>
+                <h3 style="font-size: 1.05rem; font-weight: 700; margin: 0.25rem 0;">Release v1.0 Launch</h3>
+                <p style="font-size: 0.8rem; color: var(--color-secondary); margin: 0.5rem 0 0 0;">Platform foundations, standard Q&A forum, markdown editor, and initial search indexing integration.</p>
+                <span class="status-badge" style="display: inline-block; background: rgba(13, 148, 136, 0.2); color: var(--accent-teal); border: 1px solid var(--accent-teal); font-size: 0.7rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 10px; margin-top: 0.5rem;">Completed</span>
+              </div>
+              <div class="timeline-dot" style="position: absolute; left: 50%; transform: translateX(-50%); width: 16px; height: 16px; border-radius: 50%; background: var(--accent-teal); border: 4px solid var(--bg-primary); z-index: 2;"></div>
+              <div style="width: 45%;"></div>
+            </div>
+            
+            <div class="timeline-item" style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 2rem; position: relative;">
+              <div style="width: 45%;"></div>
+              <div class="timeline-dot" style="position: absolute; left: 50%; transform: translateX(-50%); width: 16px; height: 16px; border-radius: 50%; background: var(--accent-indigo); border: 4px solid var(--bg-primary); z-index: 2;"></div>
+              <div class="timeline-item-content glass-panel" style="width: 45%; padding: 1.25rem; position: relative; text-align: left;">
+                <span class="timeline-date" style="font-size: 0.75rem; font-weight: 700; color: var(--accent-indigo);">Q2 2026</span>
+                <h3 style="font-size: 1.05rem; font-weight: 700; margin: 0.25rem 0;">AI Assistant & Co-Pilot</h3>
+                <p style="font-size: 0.8rem; color: var(--color-secondary); margin: 0.5rem 0 0 0;">Integration of real-time AI auto-draft templates, answer optimization, and interactive multiplayer session simulations.</p>
+                <span class="status-badge" style="display: inline-block; background: rgba(79, 70, 229, 0.2); color: var(--accent-indigo); border: 1px solid var(--accent-indigo); font-size: 0.7rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 10px; margin-top: 0.5rem;">In Progress</span>
+              </div>
+            </div>
+            
+            <div class="timeline-item" style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 2rem; position: relative;">
+              <div class="timeline-item-content glass-panel" style="width: 45%; padding: 1.25rem; position: relative; text-align: right;">
+                <span class="timeline-date" style="font-size: 0.75rem; font-weight: 700; color: var(--accent-rose);">Q3 2026</span>
+                <h3 style="font-size: 1.05rem; font-weight: 700; margin: 0.25rem 0;">CLI Drawer & Sandbox</h3>
+                <p style="font-size: 0.8rem; color: var(--color-secondary); margin: 0.5rem 0 0 0;">Release of interactive browser console CLI utility drawer, code sandbox execution, and live CSS/HTML testing environment.</p>
+                <span class="status-badge" style="display: inline-block; background: rgba(225, 29, 72, 0.2); color: var(--accent-rose); border: 1px solid var(--accent-rose); font-size: 0.7rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 10px; margin-top: 0.5rem;">Planned</span>
+              </div>
+              <div class="timeline-dot" style="position: absolute; left: 50%; transform: translateX(-50%); width: 16px; height: 16px; border-radius: 50%; background: var(--color-muted); border: 4px solid var(--bg-primary); z-index: 2;"></div>
+              <div style="width: 45%;"></div>
+            </div>
+
+            <div class="timeline-item" style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 2rem; position: relative;">
+              <div style="width: 45%;"></div>
+              <div class="timeline-dot" style="position: absolute; left: 50%; transform: translateX(-50%); width: 16px; height: 16px; border-radius: 50%; background: var(--color-muted); border: 4px solid var(--bg-primary); z-index: 2;"></div>
+              <div class="timeline-item-content glass-panel" style="width: 45%; padding: 1.25rem; position: relative; text-align: left;">
+                <span class="timeline-date" style="font-size: 0.75rem; font-weight: 700; color: var(--color-muted);">Q4 2026</span>
+                <h3 style="font-size: 1.05rem; font-weight: 700; margin: 0.25rem 0;">Decentralized Moderation</h3>
+                <p style="font-size: 0.8rem; color: var(--color-secondary); margin: 0.5rem 0 0 0;">Fully decentralized user voting, auto-flagging AI moderator agents, and community reputation-based token system.</p>
+                <span class="status-badge" style="display: inline-block; background: rgba(255,255,255,0.05); color: var(--color-muted); border: 1px solid var(--glass-border); font-size: 0.7rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 10px; margin-top: 0.5rem;">Concept</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <aside id="right-side-panel">
+        <div class="glass-panel widget-card">
+          <div class="widget-title"><i class="fa-solid fa-calendar-check"></i><span>Daily Challenges</span></div>
+          <div id="daily-challenges-container"></div>
+        </div>
+        <div class="glass-panel widget-card">
+          <div class="widget-title"><i class="fa-solid fa-ranking-star"></i><span>Top Contributors</span></div>
+          <div class="widget-user-list" id="widget-leaderboard-list"></div>
+        </div>
+        <div class="glass-panel widget-card chatbot-widget">
+          <div class="widget-title"><i class="fa-solid fa-robot"></i><span>AI Copilot Console</span></div>
+          <div class="chatbot-messages" id="chatbot-msg-history">
+            <div class="bot-msg">Hi Elena! I am your AI Copilot. Ask me anything about this FAQ platform, or type search keywords.</div>
+          </div>
+          <div class="chatbot-input-group">
+            <input type="text" class="chatbot-input" id="chatbot-text-input" placeholder="Ask AI a question...">
+            <button class="chatbot-send-btn" id="chatbot-send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+        </div>
+        <div class="glass-panel widget-card activity-log-widget">
+          <div class="widget-title"><i class="fa-solid fa-wave-square"></i><span>Live Activity Ticker</span></div>
+          <div class="activity-log-items" id="activity-log-items-container">
+            <div class="activity-log-item"><span class="activity-time">Just now</span><span class="activity-text">Sarah Jenkins resolved pg-sql-injection</span></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <div class="modal-overlay" id="global-modal-overlay">
+    <div class="glass-panel modal-content">
+      <div class="modal-header"><h3 class="modal-title" id="modal-title-text">JSON Backup Console</h3><button class="close-modal-btn" id="close-modal-x-btn">&times;</button></div>
+      <div class="modal-body" id="modal-body-content">
+        <p style="font-size: 0.85rem; color: var(--color-secondary); margin-bottom: 0.75rem;">Copy or paste a backup configuration string.</p>
+        <textarea class="export-import-textarea" id="modal-json-textarea" placeholder="Paste data here..."></textarea>
+      </div>
+      <div class="modal-footer"><button class="btn-secondary" id="modal-cancel-btn">Cancel</button><button class="submit-btn" id="modal-confirm-btn" style="padding: 0.6rem 1.25rem;">Apply Changes</button></div>
+    </div>
+  </div>
+  <!-- Keyboard Command Palette (Ctrl+K) -->
+  <div class="modal-overlay" id="command-palette-overlay" style="display: none;">
+    <div class="glass-panel command-palette-content">
+      <div class="command-palette-header">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="command-palette-search" placeholder="Type a command or view name... (Esc to close)" autocomplete="off">
+      </div>
+      <div class="command-palette-results" id="command-palette-results-list">
+        <div class="palette-item active" data-action="go-feed"><i class="fa-solid fa-house"></i><span>Navigate to Home Feed</span><span class="palette-kbd">F</span></div>
+        <div class="palette-item" data-action="go-ask"><i class="fa-solid fa-circle-question"></i><span>Ask a New Question</span><span class="palette-kbd">A</span></div>
+        <div class="palette-item" data-action="go-leaderboard"><i class="fa-solid fa-trophy"></i><span>View Contributor Leaderboard</span><span class="palette-kbd">L</span></div>
+        <div class="palette-item" data-action="go-analytics"><i class="fa-solid fa-chart-simple"></i><span>Open Performance Analytics</span><span class="palette-kbd">Y</span></div>
+        <div class="palette-item" data-action="go-moderation"><i class="fa-solid fa-shield-halved"></i><span>Open Moderation Queue</span><span class="palette-kbd">M</span></div>
+        <div class="palette-item" data-action="toggle-theme"><i class="fa-solid fa-circle-half-stroke"></i><span>Toggle Dark/Light Mode</span><span class="palette-kbd">T</span></div>
+        <div class="palette-item" data-action="toggle-sfx"><i class="fa-solid fa-volume-high"></i><span>Toggle Sound FX Mode</span><span class="palette-kbd">S</span></div>
+        <div class="palette-item" data-action="reset-db"><i class="fa-solid fa-rotate-left"></i><span>Reset Database to Seeds</span><span class="palette-kbd">R</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Achievement Unlocked Splash Screen -->
+  <div class="modal-overlay" id="achievement-unlocked-overlay" style="display: none; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.9); z-index: 20000;">
+    <div class="achievement-splash-card">
+      <div class="achievement-glow-ring"></div>
+      <div class="achievement-icon-wrapper">
+        <i class="fa-solid fa-trophy" id="achievement-trophy-icon"></i>
+      </div>
+      <span class="achievement-subtitle">NEW ACHIEVEMENT UNLOCKED</span>
+      <h2 class="achievement-title" id="achievement-title-text">Socrates Badge</h2>
+      <p class="achievement-desc" id="achievement-desc-text">You earned this badge by posting a question that gets answered!</p>
+      <div class="achievement-points-badge" id="achievement-points-reward">+50 Rep Points</div>
+      <button class="achievement-close-btn" id="achievement-close-btn">Awesome!</button>
+    </div>
+  </div>
+
+  <!-- Code Sandbox Drawer Panel -->
+  <div id="sandbox-panel" class="sandbox-drawer glass-panel hide">
+    <div class="sandbox-header" style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--glass-border); padding-bottom:0.75rem; margin-bottom:1rem;">
+      <div style="display:flex; align-items:center; gap:0.5rem;">
+        <i class="fa-solid fa-laptop-code" style="color:var(--accent-teal);"></i>
+        <h3 id="sandbox-title-text" style="font-size:1.05rem; font-weight:700;">Interactive Code Sandbox</h3>
+      </div>
+      <div style="display:flex; gap:0.5rem; align-items:center;">
+        <select class="role-select" id="sandbox-template-select" style="width:auto; padding:0.3rem 0.5rem; font-size:0.8rem; margin:0;">
+          <option value="html">HTML/CSS/JS Layout</option>
+          <option value="js">Pure JS Script</option>
+        </select>
+        <button class="ai-action-btn" id="sandbox-ai-refactor-btn" style="padding:0.3rem 0.6rem; font-size:0.75rem; border-radius:8px;"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Optimize</button>
+        <button class="theme-toggle-btn" id="close-sandbox-btn" style="padding:0.25rem 0.5rem; font-size:1rem; border-radius:6px; line-height:1;">&times;</button>
+      </div>
+    </div>
+    <div class="sandbox-body" style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; height:calc(100% - 4rem); min-height:300px;">
+      <div class="sandbox-editor-pane" style="display:flex; flex-direction:column; height:100%;">
+        <div class="editor-header-bar" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+          <span style="font-size:0.8rem; color:var(--color-secondary); font-weight:600;">Code Editor</span>
+          <button class="submit-btn" id="sandbox-run-btn" style="padding:0.35rem 0.8rem; font-size:0.8rem; border-radius:8px;"><i class="fa-solid fa-play"></i> Run Code</button>
+        </div>
+        <div class="editor-wrapper" style="display:flex; flex:1; position:relative; background:rgba(0,0,0,0.3); border-radius:10px; border:1px solid var(--glass-border); overflow:hidden;">
+          <div class="line-numbers" id="sandbox-line-numbers" style="padding:0.75rem 0.5rem; text-align:right; color:var(--color-muted); font-family:monospace; font-size:0.85rem; border-right:1px solid var(--glass-border); user-select:none; background:rgba(0,0,0,0.2); min-width:30px; line-height:1.4;">1</div>
+          <textarea class="sandbox-textarea" id="sandbox-textarea-code" spellcheck="false" style="flex:1; background:transparent; border:none; outline:none; color:#f8fafc; font-family:monospace; font-size:0.85rem; padding:0.75rem; resize:none; line-height:1.4;" placeholder="Type HTML/CSS/JS here..."></textarea>
+        </div>
+      </div>
+      <div class="sandbox-preview-pane" style="display:flex; flex-direction:column; height:100%;">
+        <div class="preview-header-bar" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+          <span style="font-size:0.8rem; color:var(--color-secondary); font-weight:600;">Live Preview Output</span>
+          <button class="theme-toggle-btn" id="sandbox-clear-btn" style="padding:0.35rem 0.8rem; font-size:0.8rem; border-radius:8px; width:auto; border:1px solid var(--glass-border);"><i class="fa-solid fa-trash-can"></i> Clear</button>
+        </div>
+        <div class="iframe-wrapper" style="flex:1; background:#ffffff; border-radius:10px; overflow:hidden; border:1px solid var(--glass-border);">
+          <iframe class="sandbox-iframe" id="sandbox-live-iframe" sandbox="allow-scripts" style="width:100%; height:100%; border:none; background:#ffffff;"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Bookmarks Sliding Drawer Panel -->
+  <div id="bookmarks-drawer" class="bookmarks-drawer glass-panel hide">
+    <div class="bookmarks-header" style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--glass-border); padding-bottom:0.75rem; margin-bottom:1rem;">
+      <div style="display:flex; align-items:center; gap:0.5rem;">
+        <i class="fa-solid fa-bookmark" style="color:var(--accent-teal);"></i>
+        <h3 style="font-size:1.05rem; font-weight:700; margin:0;">Saved Bookmarks</h3>
+      </div>
+      <button class="theme-toggle-btn" id="close-bookmarks-btn" style="padding:0.25rem 0.5rem; font-size:1rem; border-radius:6px; line-height:1; background:transparent; border:none; color:inherit; cursor:pointer;">&times;</button>
+    </div>
+    <div class="bookmarks-body" id="bookmarks-items-container" style="display:flex; flex-direction:column; gap:0.75rem; overflow-y:auto; height:calc(100% - 4rem);">
+      <p style="font-size:0.85rem; color:var(--color-muted); text-align:center; margin-top:2rem;">No bookmarked questions yet.</p>
+    </div>
+  </div>
+
+  <!-- CLI Terminal Console Drawer -->
+  <div id="console-cli-drawer" class="console-drawer glass-panel hide">
+    <div class="console-header" style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--glass-border); padding-bottom:0.5rem; margin-bottom:0.5rem;">
+      <div style="display:flex; align-items:center; gap:0.5rem;">
+        <i class="fa-solid fa-terminal" style="color:var(--accent-teal);"></i>
+        <h3 style="font-size:0.95rem; font-weight:700; margin:0;">System Terminal Console</h3>
+      </div>
+      <button class="theme-toggle-btn" id="close-console-btn" style="padding:0.25rem 0.5rem; font-size:1rem; border-radius:6px; line-height:1; background:transparent; border:none; color:inherit; cursor:pointer;">&times;</button>
+    </div>
+    <div class="console-output" id="console-output-history" style="height: 180px; overflow-y: auto; font-family: monospace; font-size: 0.8rem; background: rgba(0,0,0,0.4); border-radius: 8px; padding: 0.5rem; margin-bottom: 0.5rem; border: 1px solid var(--glass-border);">
+      <div class="console-line text-muted">FAQCrowd OS [Version 1.0.0]</div>
+      <div class="console-line text-muted">Type 'help' for available commands.</div>
+    </div>
+    <div class="console-input-row" style="display:flex; align-items:center; gap:0.5rem; font-family:monospace;">
+      <span class="console-prompt" style="color:var(--accent-teal); font-weight:bold;">$</span>
+      <input type="text" id="console-cli-input" class="console-input-field" placeholder="Enter system command..." style="flex:1; background:transparent; border:none; outline:none; color:#ffffff; font-size:0.85rem;" autocomplete="off">
+    </div>
+  </div>
+
+  <!-- Walkthrough Coachmark Overlay -->
+  <div id="walkthrough-overlay-spotlight" class="hide" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999; pointer-events: none;">
+    <div class="walkthrough-mask" style="position: absolute; background: rgba(0, 0, 0, 0.75); pointer-events: auto;"></div>
+    <div id="walkthrough-spotlight-focus" style="position: absolute; border: 2px dashed var(--accent-teal); border-radius: 8px; box-shadow: 0 0 0 9999px rgba(0,0,0,0.75); transition: all 0.3s ease; pointer-events: none;"></div>
+    <div id="walkthrough-tooltip-box" class="glass-panel" style="position: absolute; width: 280px; padding: 1rem; border-radius: 12px; pointer-events: auto; z-index: 10000; transition: all 0.3s ease;">
+      <h4 id="walkthrough-step-title" style="margin: 0 0 0.5rem 0; font-weight: 700; font-size: 0.95rem;">Step Title</h4>
+      <p id="walkthrough-step-desc" style="margin: 0 0 1rem 0; font-size: 0.8rem; color: var(--color-secondary); line-height: 1.4;">Step description goes here.</p>
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <button class="theme-toggle-btn" id="walkthrough-skip-btn" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;">Skip</button>
+        <button class="submit-btn" id="walkthrough-next-btn" style="padding: 0.25rem 0.75rem; font-size: 0.75rem;">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="components.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

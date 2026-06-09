@@ -1,0 +1,91 @@
+{
+  "users": [
+    {
+      "id": "u3",
+      "username": "Sarah Jenkins",
+      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100",
+      "points": 35,
+      "role": "admin",
+      "questionsCount": 1,
+      "answersCount": 0,
+      "solutionsCount": 0
+    },
+    {
+      "id": "u1",
+      "username": "Elena Rostova",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100",
+      "points": 0,
+      "role": "admin",
+      "questionsCount": 0,
+      "answersCount": 0,
+      "solutionsCount": 0
+    },
+    {
+      "id": "u2",
+      "username": "Marcus Chen",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100",
+      "points": 0,
+      "role": "moderator",
+      "questionsCount": 0,
+      "answersCount": 0,
+      "solutionsCount": 0
+    },
+    {
+      "id": "u4",
+      "username": "Kenji Sato",
+      "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=100",
+      "points": 0,
+      "role": "user",
+      "questionsCount": 0,
+      "answersCount": 0,
+      "solutionsCount": 0
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_uai7d6zjs",
+      "title": "hello",
+      "description": "what is the problem\n",
+      "category": "general",
+      "tags": [],
+      "authorId": "u3",
+      "authorName": "Sarah Jenkins",
+      "authorAvatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100",
+      "createdAt": "2026-06-09T18:21:19.466Z",
+      "upvotes": 1,
+      "downvotes": 0,
+      "isResolved": false,
+      "flaggedCount": 0,
+      "answers": []
+    }
+  ],
+  "notifications": [
+    {
+      "id": "n_1781029279468",
+      "text": "Completed Challenge: \"Submit a question with categories\" (+20 pts)!",
+      "type": "upvote",
+      "createdAt": "2026-06-09T18:21:19.470Z",
+      "isRead": false
+    }
+  ],
+  "dailyChallenges": [
+    {
+      "id": "c1",
+      "title": "Upvote a solution card",
+      "pointsReward": 10,
+      "completed": false
+    },
+    {
+      "id": "c2",
+      "title": "Submit a question with categories",
+      "pointsReward": 20,
+      "completed": true
+    },
+    {
+      "id": "c3",
+      "title": "Write an answer to unresolved FAQ",
+      "pointsReward": 30,
+      "completed": false
+    }
+  ]
+}
